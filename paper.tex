@@ -1,0 +1,544 @@
+% Counterexamples to a lower bound for the Thue chromatic number of lexicographic products. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counterexamples to a lower bound for the Thue chromatic number of lexicographic products}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\Skr}{\v{S}krabul\kern-0.035cm\char39\kern-0.03cm\'akov\'a}
+
+\title[Thue numbers of lexicographic products]{Counterexamples to a lower bound for the Thue chromatic number of lexicographic products}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C15, 05C76, 68R15}
+\keywords{nonrepetitive coloring, Thue chromatic number, lexicographic product, square-free word, Kneser graph}
+
+\begin{document}
+
+\begin{abstract}
+A coloring of the vertices of a graph is nonrepetitive if there is no path whose colors form a word followed by the same
+word. The least number of colors is the Thue chromatic number $\pi(G)$. Peterin, Schreyer, Feckov\'a
+\Skr{} and Taranenko conjectured that $\pi(H)+(\pi(G)-1)|V(H)|\le\pi(G\circ H)$ for the lexicographic
+product of any two graphs. We show that this is false for the cycle $G=C_7$ and every graph $H$ with at least two vertices.
+The smallest case is $C_7$ with doubled vertices, which needs $6$ colors instead of $7$. If $H$ is not complete, the
+inequality fails for exactly five cycles $G$, those of length $7$, $9$, $10$, $14$ and $17$. It is true for all graphs $G$
+with $\pi(G)\le3$. In general no lower bound is much better than the trivial one: for every $k$ and every $\varepsilon>0$
+there is a graph $G$ such that $\pi(G)\le\pi(G\circ H)\le(1+\varepsilon)\pi(G)$ for all graphs $H$ with $k$ vertices. The
+proof uses a random construction over Kneser graphs. It also shows that $\pi(G)$ minus the fractional Thue chromatic number
+of $G$ can be arbitrarily large, which answers a question of Keszegh, Patk\'os and Zhu.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Repetitions and colorings}
+
+A word is a \emph{repetition} if it consists of two equal halves, like \emph{couscous} or \emph{hotshots}. The word $abcbca$
+contains the repetition $bcbc$, and $abcacb$ contains none. Here a word contains only the blocks of consecutive letters. With
+two letters every word of length four contains a repetition. Thue \cite{T} proved in 1906 that with three letters there are
+arbitrarily long words that contain none.
+
+Alon, Grytczuk, Ha\l uszczak and Riordan \cite{AGHR} carried this over to graphs. All graphs in this paper are finite and
+simple. A \emph{path} is a sequence of different vertices in which consecutive ones are adjacent. A coloring $c$ of the
+vertices of a graph is \emph{nonrepetitive} if there is no path $x_1,\dots,x_{2m}$ with $m\ge1$ and $c(x_i)=c(x_{i+m})$ for
+$1\le i\le m$. For $m=1$ this says that adjacent vertices have different colors, and for $m=2$ it forbids paths with the
+colors $\alpha\beta\alpha\beta$. The least number of colors in a nonrepetitive coloring of $G$ is the \emph{Thue chromatic
+number} $\pi(G)$. Wood's survey \cite{W} describes what is known about it.
+
+The \emph{lexicographic product} $G\circ H$ has the vertex set $V(G)\times V(H)$. Two vertices $(g,h)$ and $(g',h')$ are
+adjacent if $g$ and $g'$ are adjacent in $G$, or if $g=g'$ and $h$ and $h'$ are adjacent in $H$. So every vertex $g$ of $G$
+is replaced by a copy of $H$, the \emph{layer} of $g$, and the layers of adjacent vertices are completely joined.
+
+\begin{conjecture}[Peterin, Schreyer, Feckov\'a \Skr{} and Taranenko {\cite[Conjecture 2.5]{PSFT}}]\label{conj}
+For all graphs $G$ and $H$,
+\[
+  \pi(H)+(\pi(G)-1)\,|V(H)|\le\pi(G\circ H).
+\]
+\end{conjecture}
+
+The left side counts the colors in a natural attempt: color $G$ nonrepetitively with $\pi(G)$ colors, replace one of these
+colors by $\pi(H)$ colors that are used for a nonrepetitive coloring of the layers, and replace every other color by $|V(H)|$
+colors. The authors of \cite{PSFT} proved the conjecture for all complete multipartite graphs $G$, where equality holds
+\cite[Theorem 2.7]{PSFT}. By results of Keszegh, Patk\'os and Zhu \cite[Theorems 1.2 and 1.4]{KPZ} it is true if $G$ is a path
+and $H$ has no edges or all edges. It is also listed as an open question in \cite{S}.
+
+\subsection{Results}
+
+The conjecture is false, already for the cycle $C_7$, which has $\pi(C_7)=4$.
+
+\begin{theorem}\label{thm:seven}
+Let $H$ be a graph with $n\ge2$ vertices. If $H$ is not complete, then $\pi(C_7\circ H)\le2n+2\pi(H)<3n+\pi(H)$. If $H$ is
+complete, then $\pi(C_7\circ H)\le\lceil7n/2\rceil<4n$. So Conjecture~\ref{conj} is false for $G=C_7$ and every graph $H$ with
+at least two vertices.
+\end{theorem}
+
+The smallest case is $C_7$ with every vertex replaced by two vertices that are not adjacent. This graph with $14$ vertices has
+a nonrepetitive coloring with $6$ colors, see Figure~\ref{fig:seven}, while the conjecture asks for $7$. For cycles we can say
+more.
+
+\begin{theorem}\label{thm:cycles}
+Let $m\ge3$. If $m$ is not one of the numbers $7$, $9$, $10$, $14$, $17$, then Conjecture~\ref{conj} is true for $G=C_m$ and
+all graphs $H$. If $m$ is one of these numbers, then it is false for $G=C_m$ and every graph $H$ that is not complete.
+\end{theorem}
+
+The conjecture is true for all graphs $G$ with $\pi(G)\le3$ (Proposition~\ref{prop:three}), so a counterexample needs
+$\pi(G)\ge4$. If $\pi(G)$ is large, not much of the conjecture is left.
+
+\begin{theorem}\label{thm:trivial}
+For every $k\ge1$ and every $\varepsilon>0$ there is a graph $G$ such that
+\[
+  \pi(G)\le\pi(G\circ H)\le(1+\varepsilon)\,\pi(G)\qquad\text{for every graph $H$ with $k$ vertices.}
+\]
+\end{theorem}
+
+The first inequality is trivial, because $G$ is a subgraph of $G\circ H$. By the conjecture the quotient $\pi(G\circ H)/\pi(G)$
+would be greater than $|V(H)|\,(1-1/\pi(G))$. The theorem shows that there is not even a constant $\gamma>0$ with
+$\pi(G\circ H)\ge\gamma\,\pi(G)\,|V(H)|$ for all $G$ and $H$.
+
+Keszegh, Patk\'os and Zhu \cite{KPZ} also defined a fractional version. A \emph{$p$-tuple nonrepetitive $q$-coloring} of $G$
+gives every vertex a set of $p$ colors out of $q$ colors such that for every path in $G$ and every choice of one color from
+the set of each vertex on it the chosen colors do not form a repetition. The \emph{fractional Thue chromatic number}
+$\pi_f(G)$ is the infimum of $q/p$ over all these colorings, so $\pi_f(G)\le\pi(G)$. They found that $\pi_f(C_7)=7/2$ and asked
+\cite[Problem 3.2]{KPZ} how big the difference $\pi(G)-\pi_f(G)$ can be, and whether $\pi(G)$ is bounded from above by a
+function of $\pi_f(G)$. Zhong and Zhu \cite{ZZ} continued the study of $\pi_f$. The construction for Theorem~\ref{thm:trivial}
+answers the first question.
+
+\begin{corollary}\label{cor:fractional}
+The difference $\pi(G)-\pi_f(G)$ and the quotient $\pi(G)/\pi_f(G)$ can be arbitrarily large.
+\end{corollary}
+
+\section{Pairs of layers}
+
+Let $c$ be a coloring of $G\circ H$. We call a layer \emph{rainbow} if all its vertices have different colors. An ordered pair
+$(u,v)$ of vertices of $G$ is called a \emph{state} if there are two different vertices with the same color, the first one in
+the layer of $u$ and the second one in the layer of $v$. So $(u,u)$ is a state if and only if the layer of $u$ is not rainbow.
+Two states $(u,v)$ and $(u',v')$ are \emph{linked} if $u'$ is equal or adjacent to $u$ and $v'$ is equal or adjacent to $v$.
+Two states belong to the same \emph{class} if one can go from one to the other in steps between linked states.
+
+\begin{lemma}\label{lem:states}
+Suppose that every layer is colored nonrepetitively as a copy of $H$ and that every class $\mathcal Q$ of states satisfies one
+of the following conditions.
+\begin{enumerate}
+\item[(i)] $\mathcal Q$ has only one element, and it is of the form $(u,u)$.
+\item[(ii)] For all $(u,v)$ and $(u',v')$ in $\mathcal Q$ the vertices $u$ and $v'$ are neither equal nor adjacent.
+\end{enumerate}
+Then $c$ is nonrepetitive.
+\end{lemma}
+
+\begin{proof}
+Suppose that $x_1,\dots,x_m,y_1,\dots,y_m$ is a path with $c(x_i)=c(y_i)$ for all $i$. Let $x_i$ be in the layer of $u_i$ and
+$y_i$ in the layer of $v_i$. Then $(u_i,v_i)$ is a state. Since $x_i$ is adjacent to $x_{i+1}$ and $y_i$ to $y_{i+1}$, the
+states $(u_i,v_i)$ and $(u_{i+1},v_{i+1})$ are linked. So all these states are in one class $\mathcal Q$. The vertices $x_m$
+and $y_1$ are adjacent as well, hence $u_m$ and $v_1$ are equal or adjacent, and $\mathcal Q$ does not satisfy (ii). By (i) the
+whole path is in one layer. This is impossible, because the layers are colored nonrepetitively.
+\end{proof}
+
+\section{The cycle of length seven}
+
+It is known that $\pi(C_7)=4$, see \cite{KPZ,W}. Here is a short proof. Suppose that three colors $a,b,c$ are enough. A set of
+pairwise nonadjacent vertices of $C_7$ has at most three elements, so some color, say $a$, occurs three times. Along the cycle
+we read $a\,x\,a\,y\,a\,z\,t$, where $x$ and $y$ are $b$ or $c$, and $z$ and $t$ are $b$ and $c$ in some order. If $x=y$, then
+$a\,x\,a\,y$ is a repetition. So we may assume that $x=b$ and $y=c$. If $z=c$, then $a\,y\,a\,z$ is a repetition. If $z=b$,
+then $t=c$, and the letters $y,a,z,t,a,x$, which follow each other on the cycle, are $cab\,cab$. So three colors are not enough.
+Four are: in $abacabd$ a repetition cannot use $d$, and $abacab$ contains none.
+
+Let $0,1,\dots,6$ be the vertices of $C_7$ in their cyclic order, and let $L_i$ be the layer of $i$ in $C_7\circ H$. We write
+$n=|V(H)|$ and $p=\pi(H)$.
+
+\subsection{Second factors that are not complete}\label{sec:words}
+
+Take disjoint sets of colors $A$ and $B$ with $n$ elements and $P$ and $Q$ with $p$ elements. The layers $L_0,\dots,L_6$ get
+the letters of the word
+\[
+  Q\ A\ B\ P\ A\ P\ B
+\]
+in this order. In a layer with the letter $A$ or $B$ every color of this set is used once. A layer with the letter $P$ or $Q$
+is colored nonrepetitively with the colors of this set, as a copy of $H$. Any choice of this kind will do.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8,v/.style={circle,draw,inner sep=2pt,font=\small}]
+  \node[v,fill=gray!30] (a0) at (90:1.65) {6};
+  \node[v,fill=gray!30] (b0) at (90:2.65) {6};
+  \node[v,fill=red!25] (a1) at (38.57:1.65) {1};
+  \node[v,fill=orange!45] (b1) at (38.57:2.65) {2};
+  \node[v,fill=blue!20] (a2) at (-12.86:1.65) {3};
+  \node[v,fill=cyan!35] (b2) at (-12.86:2.65) {4};
+  \node[v,fill=green!35] (a3) at (-64.29:1.65) {5};
+  \node[v,fill=green!35] (b3) at (-64.29:2.65) {5};
+  \node[v,fill=red!25] (a4) at (-115.71:1.65) {1};
+  \node[v,fill=orange!45] (b4) at (-115.71:2.65) {2};
+  \node[v,fill=green!35] (a5) at (-167.14:1.65) {5};
+  \node[v,fill=green!35] (b5) at (-167.14:2.65) {5};
+  \node[v,fill=blue!20] (a6) at (141.43:1.65) {3};
+  \node[v,fill=cyan!35] (b6) at (141.43:2.65) {4};
+  \draw (a0)--(a1) (a0)--(b1) (b0)--(a1) (b0)--(b1);
+  \draw (a1)--(a2) (a1)--(b2) (b1)--(a2) (b1)--(b2);
+  \draw (a2)--(a3) (a2)--(b3) (b2)--(a3) (b2)--(b3);
+  \draw (a3)--(a4) (a3)--(b4) (b3)--(a4) (b3)--(b4);
+  \draw (a4)--(a5) (a4)--(b5) (b4)--(a5) (b4)--(b5);
+  \draw (a5)--(a6) (a5)--(b6) (b5)--(a6) (b5)--(b6);
+  \draw (a6)--(a0) (a6)--(b0) (b6)--(a0) (b6)--(b0);
+  \node at (90:3.25) {$L_0$, $Q$};
+  \node at (38.57:3.4) {$L_1$, $A$};
+  \node at (-12.86:3.4) {$L_2$, $B$};
+  \node at (-64.29:3.25) {$L_3$, $P$};
+  \node at (-115.71:3.25) {$L_4$, $A$};
+  \node at (-167.14:3.4) {$L_5$, $P$};
+  \node at (141.43:3.4) {$L_6$, $B$};
+\end{tikzpicture}
+\caption{The cycle $C_7$ with every vertex doubled and a nonrepetitive coloring with the six colors in $A=\{1,2\}$,
+$B=\{3,4\}$, $P=\{5\}$ and $Q=\{6\}$. The numbers are the colors.}
+\label{fig:seven}
+\end{figure}
+
+This uses $2n+2p$ colors. If $H$ is not complete, then $p\le n-1$: give two nonadjacent vertices the same color and all others
+different colors. A path whose colors form a repetition contains each of its colors at least twice, so it could only consist of
+these two vertices, but they are not adjacent. Hence $2n+2p<3n+p$.
+
+We check the conditions of Lemma~\ref{lem:states}. Neighboring layers have different letters. So if $(u,v)$ is a state, then
+$(u\pm1,v)$ and $(u,v\pm1)$ are not, and linked states differ by $1$ in both coordinates. Here and below we calculate
+modulo~$7$. The states $(u,v)$ with $u\ne v$ come from the pairs $1,4$ with the letter $A$, $2,6$ with the letter $B$ and $3,5$
+with the letter $P$. States $(u,u)$ can only occur for $u=0,3,5$, since the other layers are rainbow.
+\begin{itemize}
+\item From $(1,4)$ one could go to $(0,3)$, $(0,5)$, $(2,3)$ or $(2,5)$. The letters there are $QP$, $QP$, $BP$, $BP$. So
+$(1,4)$ is alone in its class.
+\item From $(2,6)$ one could go to $(1,0)$, $(1,5)$, $(3,0)$ or $(3,5)$. The letters are $AQ$, $AP$, $PQ$, $PP$. So only
+$(3,5)$ is linked with $(2,6)$.
+\item From $(3,5)$ one could go to $(2,4)$, $(2,6)$, $(4,4)$ or $(4,6)$. The letters are $BA$, $BB$, $AA$, $AB$, but $(4,4)$ is
+not a state. So only $(2,6)$ is linked with $(3,5)$.
+\item From $(u,u)$ with $u=0,3,5$ one could go to $(u-1,u+1)$ or $(u+1,u-1)$, but the two neighbors of $u$ have different
+letters, or to $(u-1,u-1)$ or $(u+1,u+1)$, but the neighbors of $u$ are rainbow. So $(u,u)$ is alone in its class.
+\end{itemize}
+The other states are the reversed ones, $(v,u)$ instead of $(u,v)$. Condition (i) holds for the classes $\{(u,u)\}$. In the
+class $\{(1,4)\}$ the vertices $1$ and $4$ have distance $3$ on the cycle. In the class $\{(2,6),(3,5)\}$ the first coordinates
+are $2,3$ and the second ones are $5,6$, and the distances between them are $3,3,2,3$. So (ii) holds, and the coloring is
+nonrepetitive.
+
+\subsection{Complete second factors}
+
+Let $H=K_n$. Take disjoint sets of colors $X_1,\dots,X_7$ and give the layers $L_0,\dots,L_6$ colors from the sets
+\[
+  X_1\cup X_2,\quad X_3\cup X_4,\quad X_1\cup X_7,\quad X_5\cup X_6,\quad X_3\cup X_4,\quad X_2\cup X_6,\quad X_5\cup X_7
+\]
+in this order, $n$ different colors in every layer. For even $n$ let all $X_i$ have $n/2$ elements. For odd $n=2h+1$ let
+$X_1,X_3,X_5,X_6$ have $h+1$ elements and $X_2,X_4,X_7$ have $h$ elements. Then each of the unions has at least $n$ elements,
+and the number of all colors is $7n/2$ or $4(h+1)+3h=7h+4=\lceil7n/2\rceil$. For $n=2$ this is the $2$-tuple coloring of $C_7$
+with $7$ colors in \cite[p.~109]{KPZ}.
+
+All layers are rainbow. The colors of $X_1$ are in $L_0$ and $L_2$, those of $X_2$ in $L_0$ and $L_5$, those of $X_3$ and $X_4$
+in $L_1$ and $L_4$, those of $X_5$ in $L_3$ and $L_6$, those of $X_6$ in $L_3$ and $L_5$, and those of $X_7$ in $L_2$ and $L_6$.
+So, up to order, only $0,2$ and $0,5$ and $1,4$ and $3,6$ and $3,5$ and $2,6$ can be states. We may assume that all of them are, since
+with fewer states the classes only get smaller. The state $(0,2)$ is linked with $(6,2)$
+and $(6,3)$, the state $(6,2)$ with $(0,2)$, $(5,3)$ and $(6,3)$, the state $(6,3)$ with $(0,2)$, $(5,3)$ and $(6,2)$, and the
+state $(5,3)$ with $(6,2)$ and $(6,3)$. The states $(0,5)$ and $(1,4)$ are linked with each other. There are no other links except
+those between the reversed states. So the classes are $\{(0,2),(6,2),(6,3),(5,3)\}$, $\{(0,5),(1,4)\}$ and the two classes with the
+reversed pairs. In the first one the first coordinates are $0,5,6$ and the second ones are $2,3$. In the second one they are $0,1$
+and $4,5$. In both cases all distances are at least $2$, so condition (ii) holds. This proves Theorem~\ref{thm:seven}.\qed
+
+\section{Small Thue numbers and the other cycles}
+
+\subsection{A general lower bound}
+
+The following two facts are Lemmas 2.1 and 2.2 of \cite{KPZ} for graphs $H$ without edges, and the proofs are the same. Let a
+nonrepetitive coloring of $G\circ H$ be given.
+\begin{enumerate}
+\item[(F1)] If the layer of $g$ is not rainbow, then all vertices in the layers of the neighbors of $g$ have different colors.
+Otherwise there are $x\ne x'$ in the layer of $g$ with the same color and $y\ne y'$ in neighboring layers with the same color,
+and the path $x,y,x',y'$ is colored with a repetition. In particular two adjacent layers are never both not rainbow.
+\item[(F2)] If $g_1,g_2,g_3,g_4$ is a path in $G$, then the layers of $g_1$ and $g_3$ have no common color, or the layers of
+$g_2$ and $g_4$ have none. Otherwise there is a path through these layers with the colors $\alpha\beta\alpha\beta$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:three}
+If $\pi(G)\ge3$, then $\pi(G\circ H)\ge2\,|V(H)|+\pi(H)$ for every graph $H$. Conjecture~\ref{conj} is true for all graphs $G$
+with $\pi(G)\le3$ and all graphs $H$.
+\end{proposition}
+
+\begin{proof}
+Let $n=|V(H)|$. A rainbow layer has $n$ colors, every layer has at least $\pi(H)$ colors, and adjacent layers have no common
+color. If $\pi(G)\ge3$, then some component of $G$ is not a star, because two colors are enough for stars. So $G$ contains a triangle
+or a path $g_1,g_2,g_3,g_4$. In a
+triangle at least two of the three layers are rainbow by (F1), and this gives $2n+\pi(H)$ colors. Consider the path. If the
+layer of $g_2$ is not rainbow, then the layers of $g_1$ and $g_3$ contain $2n$ different colors by (F1), and the layer of $g_2$
+has at least $\pi(H)$ others. The same holds for $g_3$ instead of $g_2$. If the layers of $g_2$ and $g_3$ are rainbow, then by
+(F2) the first three layers or the last three layers have pairwise no common color, so there are at least $2n+\pi(H)$ colors.
+
+For $\pi(G)=3$ this is the conjecture. If $\pi(G)=2$, then $G$ has an edge, and by (F1) one of its two layers is rainbow. If
+$\pi(G)=1$, there is nothing to show.
+\end{proof}
+
+\begin{proposition}\label{prop:five}
+$\pi(C_5\circ H)=3\,|V(H)|+\pi(H)$ for every graph $H$.
+\end{proposition}
+
+\begin{proof}
+The upper bound is a case of \cite[Theorem 2.2]{PSFT}: color two nonadjacent layers nonrepetitively with the same $\pi(H)$
+colors and give different new colors to all other vertices. For the lower bound consider a nonrepetitive coloring. Let
+$0,\dots,4$ be the vertices of $C_5$ in cyclic order, and let $S$ be the set of all $i$ such that the layers of $i-1$ and $i+1$
+have a common color. By (F2) for the path $i-1,i,i+1,i+2$ the set $S$ never contains both $i$ and $i+1$. By (F1) the layer of
+$i$ is rainbow for all $i\in S$, and there are at most two layers that are not rainbow.
+
+We claim that there is a $j$ such that $S\subseteq\{j-1,j+1\}$ and that at most one of the four layers other than that of $j$ is
+not rainbow. If two layers are not rainbow, let them be those of $a$ and $a+2$. Then $S\subseteq\{a+1,a+3,a+4\}$, and $S$ does
+not contain both $a+3$ and $a+4$. So we can take $j=a+2$ or $j=a$. Otherwise every $j$ with $S\subseteq\{j-1,j+1\}$ will do, and
+there is one, because $S$ has at most two elements and no two consecutive ones. Now a common color of two layers other than
+that of $j$ would mean that $S$ contains an $i$ with $j\notin\{i-1,i+1\}$. So these four layers have pairwise no common color,
+and at least three of them are rainbow. This gives $3\,|V(H)|+\pi(H)$ colors.
+\end{proof}
+
+\subsection{Words for the other cycles}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycles}]
+Currie \cite{C} proved that $\pi(C_m)=4$ for $m=5,7,9,10,14,17$ and $\pi(C_m)=3$ for all other $m\ge3$, see
+\cite[Section 3.2]{W}. So the first part follows from Propositions~\ref{prop:three} and~\ref{prop:five}.
+
+For the second part we color the layers of $C_m\circ H$ with the sets $A,B,P,Q$ as in Section~\ref{sec:words}, according to the word for
+$m$ in Table~\ref{tab:words}. This uses $2n+2\pi(H)<3n+\pi(H)$ colors. In all these words neighboring letters are different, and the
+two neighbors of every letter $P$ or $Q$ are $A$ and $B$. As in Section~\ref{sec:words} this shows that linked states differ by $1$ in
+both coordinates, and that every state $(u,u)$ is alone in its class. The table lists the classes of the states $(u,v)$ with
+$u\ne v$, one of each pair of reversed classes. To check it one has to see that every pair of places with equal letters occurs
+once, that a listed pair $(u,v)$ goes to a pair with equal letters by a step $(\pm1,\pm1)$ modulo $m$ only inside its class or if
+the two new places are the same, and that in every class the first coordinates have distance at least $2$ from the second ones.
+Then Lemma~\ref{lem:states} applies.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{rlp{4.1in}}
+\toprule
+$m$&word&classes of pairs of places with equal letters\\
+\midrule
+$7$&$QABPAPB$&$\{(1,4)\}$, $\{(2,6),(3,5)\}$\\ \addlinespace
+$9$&$QABAPBPAB$&$\{(1,3)\}$, $\{(1,7),(2,8),(3,7),(4,6)\}$, $\{(2,5)\}$, $\{(5,8)\}$\\ \addlinespace
+$10$&$QAPBABPAPB$&$\{(1,4)\}$, $\{(1,7),(2,6),(2,8),(3,5),(3,9)\}$, $\{(4,7)\}$, $\{(5,9),(6,8)\}$\\ \addlinespace
+$14$&$QABAPBABPABAPB$&$\{(1,3)\}$, $\{(1,6),(2,5),(2,7),(3,6)\}$,
+$\{(1,9),(1,11),(2,10),(3,9),(3,11),(4,8),$ $(4,12),(5,7),(5,13)\}$, $\{(2,13)\}$, $\{(5,10),(6,9),(6,11),(7,10)\}$,
+$\{(7,13),(8,12),(9,11)\}$, $\{(10,13)\}$\\ \addlinespace
+$17$&$QABPABAPBPAQBPAPB$&$\{(0,11),(1,10),(15,13),(16,12)\}$, $\{(1,4),(1,6),(2,5)\}$, $\{(1,14)\}$,
+$\{(2,8),(3,7),(3,9),(4,6),(4,10)\}$, $\{(2,12),(2,16),(3,13),(3,15),(4,14)\}$, $\{(5,8)\}$, $\{(5,12)\}$, $\{(5,16)\}$,
+$\{(6,10),(7,9)\}$, $\{(6,14),(7,13),(7,15),(8,12),(8,16),(9,13),(9,15),(10,14)\}$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Words for the cycles in Theorem~\ref{thm:cycles}. The places are $0,\dots,m-1$.}
+\label{tab:words}
+\end{table}
+
+\subsection{Nine layers without edges inside}
+
+For one of these cycles the bound of Proposition~\ref{prop:three} is attained, so that a full summand $|V(H)|$ is missing.
+Let $E_n$ be the graph with $n$ vertices and no edges.
+
+\begin{proposition}\label{prop:nine}
+$\pi(C_9\circ E_n)=2n+1$ for all $n\ge2$, while Conjecture~\ref{conj} asks for at least $3n+1$.
+\end{proposition}
+
+\begin{proof}
+The lower bound is Proposition~\ref{prop:three}. Take a set $A$ of $n$ colors and a set $Z$ of $n+1$ other colors, and choose three different
+colors $z_0,z_1,z_2$ in $Z$. The indices of these colors are taken modulo $3$. The nine layers in their cyclic order are
+\[
+  M_0\ A_0\ R_1\ M_1\ A_1\ R_2\ M_2\ A_2\ R_0 .
+\]
+All vertices of $M_j$ get the color $z_j$. In $A_j$ every color of $A$ is used once, and in $R_j$ every color of
+$Z\setminus\{z_j\}$ is used once. So $A_j$ lies between $M_j$ and $R_{j+1}$, and $R_j$ is next to $M_j$. For $n=2$ and
+$Z=\{3,4,5\}$ the layers are $33$, $12$, $35$, $44$, $12$, $34$, $55$, $12$, $45$.
+
+Suppose that $x_1,\dots,x_m,y_1,\dots,y_m$ is a path with $c(x_i)=c(y_i)$ for all $i$. Consecutive vertices are in neighboring
+layers, since $E_n$ has no edges. We say that $i$ is an $A$-time if $x_i$ has a color in $A$. Then $x_i$ is in some $A_j$ and $y_i$
+in some $A_{j'}$, and $j\ne j'$, because $x_i\ne y_i$ and $A_j$ is rainbow. If there were no $A$-time, the path would stay in
+$R_j\cup M_j$ for some $j$ and contain a vertex of $R_j$. But no other vertex in $R_j\cup M_j$ has the color of this vertex. So
+there are $A$-times.
+
+(1) \emph{All $x_i$ at $A$-times are in the same layer $A_j$, and all $y_i$ at $A$-times are in the same layer $A_{j'}$.}
+Let $i<k$ be consecutive $A$-times with $x_i\in A_j$ and $y_i\in A_{j'}$. Between them the vertices of the path alternate
+between two layers $R$ and $M$. Hence $x_k\in A_j$ if $k-i-1$ is odd, and $x_k$ is in another layer $A_{j\pm1}$ if $k-i-1$ is
+even, and the same holds for $y_k$. Suppose that $k-i-1$ is even. If $x_k\in A_{j+1}$, then $x_{k-1}\in M_{j+1}$ has the color
+$z_{j+1}$, and $x_{i+1}\in R_{j+1}$ does not. If $x_k\in A_{j-1}$, then $x_{i+1}\in M_j$ has the color $z_j$, and
+$x_{k-1}\in R_j$ does not. The same is true for $y$ with $j'$ instead of $j$. If both go up, then $z_{j+1}=z_{j'+1}$, and if both
+go down, then $z_j=z_{j'}$, a contradiction. If $x$ goes up and $y$ goes down, then the color of $x_{k-1}$ shows that
+$z_{j+1}\ne z_{j'}$. Together with $j\ne j'$ this gives $j'=j-1$. But then $x_k$ and $y_k$ are both in $A_{j+1}=A_{j'-1}$, a
+contradiction. The case that $x$ goes down and $y$ goes up is the same with $x$ and $y$ exchanged.
+
+(2) Let $f$ be the first $A$-time and $l$ the last one. By (1) we have $x_f,x_l\in A_j$ and $y_f,y_l\in A_{j'}$ with $j\ne j'$. If
+we read the path backwards, we get a repetition again, and the halves change places. So we may assume that $j'=j+1$. There is
+no color of $A$ on the part $W=x_{l+1},\dots,x_m,y_1,\dots,y_{f-1}$ of the path, so $W$ alternates between two layers and leads
+from $A_j$ to $A_{j+1}$. Hence $W$ begins in $R_{j+1}$ and ends in $M_{j+1}$.
+
+If $f>1$, then $y_{f-1}\in M_{j+1}$, so $x_{f-1}$ has the color $z_{j+1}$. But $x_{f-1}$ is next to $x_f\in A_j$, hence in $M_j$ or
+$R_{j+1}$, where this color does not occur. If $f=1$, then $x_{l+1}\in R_{j+1}$ and $x_{l+2}\in M_{j+1}$, so $y_{l+1}$ does not have
+the color $z_{j+1}$, and $y_{l+2}$ has it. Since $y_l\in A_{j+1}$, the vertex $y_{l+1}$ is in $M_{j+1}$ or $R_{j+2}$, hence in
+$R_{j+2}$. Then $y_{l+2}$ is in $M_{j+2}$ and has the color $z_{j+2}$, a contradiction.
+\end{proof}
+
+\section{A random construction}
+
+Let $k\ge1$ and $t\ge2k$. The vertices of the Kneser graph $K$ are the $k$-element subsets of $\{1,\dots,t\}$, and two of them
+are adjacent if they are disjoint. Lov\'asz \cite{L} proved that $\chi(K)=t-2k+2$. Let $r$ be the number of vertices of $K$ and
+$\mu$ the number of its edges. Since $t\ge2k$, every vertex is on an edge.
+
+Let $N\ge2$, and choose an edge $E_{hi}$ of $K$ for all $1\le h<i\le N$, that is, a set of two disjoint $k$-element sets. The
+graph $G$ has the vertices $(i,a)$ with $1\le i\le N$ and $a\in V(K)$. The vertices with the first coordinate $i$ are called the
+\emph{group} $i$. There are no edges inside a group. For $h<i$ the vertex $(i,a)$ is adjacent to all vertices of the group $h$ if
+$a\in E_{hi}$, and to none of them otherwise.
+
+\begin{lemma}\label{lem:upper}
+$\pi(G\circ H)\le tN$ for every graph $H$ with $k$ vertices and every choice of the edges $E_{hi}$.
+\end{lemma}
+
+\begin{proof}
+We use the colors $(i,s)$ with $1\le i\le N$ and $1\le s\le t$. The $k$ vertices in the layer of $(i,a)$ get the $k$ colors
+$(i,s)$ with $s\in a$. Suppose that the colors of the path $x_1,\dots,x_{2m}$ form a repetition, and let $x_l$ be in the layer of
+$(i_l,a_l)$. For $1\le l\le m$ the vertices $x_l$ and $x_{l+m}$ have the same color, so $i_l=i_{l+m}$ and
+$a_l\cap a_{l+m}\ne\emptyset$. All layers are rainbow, so $a_l\ne a_{l+m}$.
+
+If $x_1,\dots,x_m$ are all in one layer, then $x_{m+1}$ is in another layer of the same group. This is impossible, because $x_m$ and
+$x_{m+1}$ are adjacent. So there is an $l<m$ such that $x_l$ and $x_{l+1}$ are in different layers. They are adjacent, so they are
+in different groups. Let $q$ be the one of the two indices $l$ and $l+1$ that belongs to the larger group $i$, and let $h$ be
+the smaller group. The edge $x_lx_{l+1}$ shows that $a_q\in E_{hi}$, and the edge $x_{l+m}x_{l+m+1}$ shows that
+$a_{q+m}\in E_{hi}$. Since $a_q\ne a_{q+m}$, these two sets are the two elements of $E_{hi}$, so they are disjoint, a
+contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+There is a number $C$ that depends only on $t$ and $k$ such that for every $N\ge2$ the edges $E_{hi}$ can be chosen with
+$\pi(G)\ge(t-2k+2)N-C\ln N$.
+\end{lemma}
+
+\begin{proof}
+Two vertices $(i,a)$ and $(j,a')$ of $G$ are called a \emph{critical pair} if $i\ne j$, or if $i=j$ and $a\cap a'=\emptyset$. We
+first show that the following property of $G$ is useful for a number $s$.
+\begin{itemize}
+\item[(J)] Among any $s$ critical pairs such that no group meets two of them there are two pairs $\{u,v\}$ and $\{x,y\}$ such that
+$ux$, $uy$, $vx$ and $vy$ are edges of $G$.
+\end{itemize}
+Let $c$ be a nonrepetitive coloring of $G$. Take as many pairwise disjoint critical pairs as possible that consist of two
+vertices of the same color, say $z$ pairs, and let $R$ be the set of all vertices outside of these pairs. Then two vertices of
+$R$ in different groups have different colors, and so have two vertices $(i,a)$ and $(i,a')$ of $R$ with disjoint sets $a$ and
+$a'$. So $c$ gives a proper coloring of the subgraph of $K$ that consists of the sets $a$ with $(i,a)\in R$. If $d_i$ vertices of
+the group $i$ are missing in $R$, this needs at least $\chi(K)-d_i$ colors. The sum of the $d_i$ is $2z$. Hence $c$ has at least
+$(t-2k+2)N-2z$ colors.
+
+Each of the $z$ pairs meets at most two groups, and each group meets at most $r$ of the pairs. So we can choose at least $z/(2r)$
+of them such that no group meets two of the chosen pairs. If (J) holds and there are $s$ or more chosen pairs, then two of them,
+$\{u,v\}$ and $\{x,y\}$, are completely joined, and the path $u,x,v,y$ is colored with a repetition. So (J) implies that $z<2rs$ and
+that $\pi(G)\ge(t-2k+2)N-4rs$.
+
+It remains to find edges $E_{hi}$ for which (J) holds with a small $s$. We choose them independently and uniformly at random among
+the $\mu$ edges of $K$. Consider two critical pairs such that no group meets both. There are at most four pairs of groups $h<i$ such
+that one of the groups meets the first critical pair and the other one meets the second. Take such $h$ and $i$ and the critical pair
+that meets the group $i$. If it has one vertex $(i,a)$ in this group, then this vertex is joined to the group $h$ if $a\in E_{hi}$. If
+both of its vertices $(i,a)$ and $(i,a')$ are in this group, then they are joined to the group $h$ if $E_{hi}=\{a,a'\}$. This is an
+edge of $K$, because the pair is critical. In each case the probability is at least $1/\mu$. So the two critical pairs are
+completely joined with probability at least $\mu^{-4}$.
+
+Now consider $s$ critical pairs such that no group meets two of them. The events that two of them are completely joined depend on
+different choices $E_{hi}$ for different pairs of critical pairs, so they are independent. The probability that none of these
+events happens is at most $(1-\mu^{-4})^{s(s-1)/2}\le\exp(-s(s-1)/(2\mu^4))$. There are at most $(rN)^{2s}$ ways to choose the $s$
+critical pairs. So (J) holds with positive probability if $(rN)^{2s}<\exp(s(s-1)/(2\mu^4))$, that is, if $s>1+4\mu^4\ln(rN)$. We can
+take $s\le2+4\mu^4\ln(rN)$, and then $4rs\le C\ln N$ for a suitable $C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trivial}]
+Choose $t\ge2k$ such that $t/(t-2k+2)<1+\varepsilon$. By the two lemmas there is for every $N\ge2$ a graph $G$ such that for all graphs $H$
+with $k$ vertices the quotient $\pi(G\circ H)/\pi(G)$ is at most $tN/((t-2k+2)N-C\ln N)$. For large $N$ this is less than $1+\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fractional}]
+Give the vertex $(i,a)$ of $G$ the set of the $k$ colors $(i,s)$ with $s\in a$. If we choose one of these colors for each vertex
+of a path in $G$, then there is a path in $G\circ E_k$ with these colors, one vertex from each layer. So by the proof of
+Lemma~\ref{lem:upper} this is a $k$-tuple nonrepetitive coloring with $tN$ colors, and $\pi_f(G)\le tN/k$. On the other hand
+$\pi(G)\ge(t-2k+2)N-C\ln N$ for a suitable choice of the edges. For $k=2$ and $t=5$ the difference is at least
+$3N-C\ln N-5N/2$, which tends to infinity. For fixed $k$ and large $t$ and $N$ the quotient $\pi(G)/\pi_f(G)$ comes as close to $k$
+as we like.
+\end{proof}
+
+\section{Computations}
+
+The proofs do not depend on a computer. Two programs in the ancillary files test the statements from the definitions. The
+program \file{verify.py} searches for repetitions by extending both halves of a path at the same time, and
+\file{second\_check.py} walks through all paths of the two smallest products and computes the classes of states again. By going
+through all colorings with fewer colors they also find that $\pi(C_7\circ E_2)=6$ and $\pi(C_7\circ K_2)=7$. So the colorings of
+Theorem~\ref{thm:seven} are best possible for $n=2$.
+
+The first program also tests small graphs $G$ with $|V(H)|=2$. Conjecture~\ref{conj} is true in this case for all connected
+graphs $G$ with at most six vertices. With the option \file{-{}-seven} the program goes through the $853$ connected graphs with
+seven vertices. The conjecture fails for exactly six of them if $H=E_2$, among them $C_7$ and two triangles that are joined by a
+path of length two, and only for $C_7$ if $H=K_2$.
+
+\section{Questions}
+
+\begin{enumerate}
+\item Is Conjecture~\ref{conj} true for complete graphs $H$ and the cycles of length $9$, $10$, $14$ and $17$? For $H=K_2$ it is,
+but this is only the result of an exhaustive computer search, which is not part of the two programs.
+\item Is $\pi(G)$ bounded from above by a function of $\pi_f(G)$? This is the second question in \cite[Problem 3.2]{KPZ}. In our
+examples both numbers go to infinity.
+\item What is the least value of $\pi(G\circ E_2)$ for graphs $G$ with $\pi(G)=q$? It is $5$ for $q=3$ and $q=4$, by
+Propositions~\ref{prop:three} and~\ref{prop:nine}, and by Theorem~\ref{thm:trivial} the least value divided by $q$ comes as close to $1$
+as we like.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AGHR}
+N. Alon, J. Grytczuk, M. Ha\l uszczak, and O. Riordan, Nonrepetitive colorings of graphs, \emph{Random Structures Algorithms}
+\textbf{21} (2002), 336-346. \href{https://doi.org/10.1002/rsa.10057}{doi:10.1002/rsa.10057}.
+
+\bibitem{C}
+J. D. Currie, There are ternary circular square-free words of length $n$ for $n\ge18$, \emph{Electron. J. Combin.} \textbf{9}
+(2002), N10. \href{https://doi.org/10.37236/1671}{doi:10.37236/1671}.
+
+\bibitem{KPZ}
+B. Keszegh, B. Patk\'os, and X. Zhu, Nonrepetitive colorings of lexicographic product of paths and other graphs, \emph{Discrete
+Math. Theor. Comput. Sci.} \textbf{16} (2014), no. 2, 97-110. \href{https://arxiv.org/abs/1210.5607}{arXiv:1210.5607}.
+
+\bibitem{L}
+L. Lov\'asz, Kneser's conjecture, chromatic number, and homotopy, \emph{J. Combin. Theory Ser. A} \textbf{25} (1978), 319-324.
+\href{https://doi.org/10.1016/0097-3165(78)90022-5}{doi:10.1016/0097-3165(78)90022-5}.
+
+\bibitem{PSFT}
+I. Peterin, J. Schreyer, E. Feckov\'a \Skr, and A. Taranenko, A note on the Thue chromatic number of
+lexicographic products of graphs, \emph{Discuss. Math. Graph Theory} \textbf{38} (2018), 635-643.
+\href{https://doi.org/10.7151/dmgt.2032}{doi:10.7151/dmgt.2032}, \href{https://arxiv.org/abs/1409.5154}{arXiv:1409.5154}.
+
+\bibitem{S}
+E. \Skr, The Thue choice number versus the Thue chromatic number of graphs, preprint, 2015.
+\href{https://arxiv.org/abs/1508.02559}{arXiv:1508.02559}.
+
+\bibitem{T}
+A. Thue, \"Uber unendliche Zeichenreihen, \emph{Norske Vid. Selsk. Skr. I. Mat. Nat. Kl. Christiania} \textbf{7} (1906), 1-22.
+
+\bibitem{W}
+D. R. Wood, Nonrepetitive graph colouring, \emph{Electron. J. Combin.} (2021), Dynamic Survey DS24.
+\href{https://doi.org/10.37236/9777}{doi:10.37236/9777}.
+
+\bibitem{ZZ}
+Y. Zhong and X. Zhu, Fractional Thue chromatic number of graphs, \emph{Discrete Appl. Math.} \textbf{200} (2016), 191-199.
+\href{https://doi.org/10.1016/j.dam.2015.06.026}{doi:10.1016/j.dam.2015.06.026}.
+
+\end{thebibliography}
+
+\end{document}
