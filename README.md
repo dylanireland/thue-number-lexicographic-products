@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.11778](https://hexagonmath.org/2612.11778).
 
 The word "couscous" says the same thing twice in a row. So do "hotshots" and the middle part of a b c b c a, which is
 b c b c. In 1906 Axel Thue showed that with three letters one can write words of any length in which nothing is ever said
